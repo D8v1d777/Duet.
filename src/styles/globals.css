@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Dark theme (default) */
+  --color-bg: #0d0d0f;
+  --color-bg-elevated: #141417;
+  --color-bg-hover: #1a1a1f;
+  --color-fg: #e8e8ea;
+  --color-fg-muted: #888899;
+  --color-fg-subtle: #555566;
+  --color-accent: #00d4aa;
+  --color-accent-dim: #00d4aa33;
+  --color-border: #2a2a33;
+  --color-border-focus: #00d4aa;
+  --color-scrollbar: #3a3a44;
+  --color-scrollbar-hover: #4a4a55;
+
+  /* Log level colors */
+  --color-level-error: #ff4757;
+  --color-level-warn: #ffa502;
+  --color-level-info: #2ed573;
+  --color-level-debug: #70a1ff;
+  --color-level-trace: #a55eea;
+  --color-level-unknown: #888899;
+
+  /* Search match highlight */
+  --color-search-match: #ffd600;
+  --color-search-match-bg: #ffd60033;
+
+  /* Field colors */
+  --color-field-key: #ffd600;
+  --color-field-value: #ffffff;
+  --color-field-string: #2ed573;
+  --color-field-number: #70a1ff;
+  --color-field-bool: #ffa502;
+  --color-field-null: #888899;
+
+  /* Density line heights */
+  --line-height-comfortable: 1.6;
+  --line-height-compact: 1.3;
+  --line-height-dense: 1.1;
+
+  /* Font sizes */
+  --font-size-log: 13px;
+  --font-size-log-compact: 12px;
+  --font-size-log-dense: 11px;
+  --font-size-ui: 13px;
+
+  /* Font families */
+  --font-mono: "JetBrains Mono", "Fira Code", "Monaspace Neon", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-ui: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-focus: 0 0 0 2px var(--color-accent);
+
+  /* Transitions */
+  --transition-fast: 80ms ease-out;
+  --transition-normal: 120ms ease-out;
+  --transition-slow: 200ms ease-out;
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-tooltip: 300;
+  --z-toast: 400;
+}
+
+/* Light theme */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg: #fafafa;
+    --color-bg-elevated: #ffffff;
+    --color-bg-hover: #f0f0f0;
+    --color-fg: #1a1a1a;
+    --color-fg-muted: #666666;
+    --color-fg-subtle: #999999;
+    --color-border: #e0e0e0;
+    --color-border-focus: #00a88a;
+    --color-scrollbar: #cccccc;
+    --color-scrollbar-hover: #bbbbbb;
+
+    --color-level-error: #d32f2f;
+    --color-level-warn: #f57c00;
+    --color-level-info: #2e7d32;
+    --color-level-debug: #1565c0;
+    --color-level-trace: #6a1b9a;
+  }
+}
+
+/* High contrast theme */
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    --color-bg: #000000;
+    --color-bg-elevated: #1a1a1a;
+    --color-fg: #ffffff;
+    --color-fg-muted: #cccccc;
+    --color-border: #ffffff;
+    --color-accent: #00ffcc;
+    --color-level-error: #ff4444;
+    --color-level-warn: #ffcc00;
+    --color-level-info: #44ff44;
+    --color-level-debug: #4488ff;
+    --color-level-trace: #cc44ff;
+  }
+}
+
+/* Data theme attributes for manual switching */
+[data-theme="light"] {
+  --color-bg: #fafafa;
+  --color-bg-elevated: #ffffff;
+  --color-bg-hover: #f0f0f0;
+  --color-fg: #1a1a1a;
+  --color-fg-muted: #666666;
+  --color-fg-subtle: #999999;
+  --color-border: #e0e0e0;
+  --color-border-focus: #00a88a;
+  --color-scrollbar: #cccccc;
+  --color-scrollbar-hover: #bbbbbb;
+  --color-level-error: #d32f2f;
+  --color-level-warn: #f57c00;
+  --color-level-info: #2e7d32;
+  --color-level-debug: #1565c0;
+  --color-level-trace: #6a1b9a;
+}
+
+[data-theme="high-contrast"] {
+  --color-bg: #000000;
+  --color-bg-elevated: #1a1a1a;
+  --color-fg: #ffffff;
+  --color-fg-muted: #cccccc;
+  --color-border: #ffffff;
+  --color-accent: #00ffcc;
+  --color-level-error: #ff4444;
+  --color-level-warn: #ffcc00;
+  --color-level-info: #44ff44;
+  --color-level-debug: #4488ff;
+  --color-level-trace: #cc44ff;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  line-height: 1.5;
+  color: var(--color-fg);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 5px;
+  border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-bg);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) var(--color-bg);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent-dim);
+  color: var(--color-fg);
+}
+
+/* Utility classes for log lines */
+.log-line {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-log);
+  line-height: var(--line-height-comfortable);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.log-line-compact {
+  font-size: var(--font-size-log-compact);
+  line-height: var(--line-height-compact);
+}
+
+.log-line-dense {
+  font-size: var(--font-size-log-dense);
+  line-height: var(--line-height-dense);
+}
+
+/* Level badges */
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.level-error { background: var(--color-level-error); color: #000; }
+.level-warn { background: var(--color-level-warn); color: #000; }
+.level-info { background: var(--color-level-info); color: #000; }
+.level-debug { background: var(--color-level-debug); color: #000; }
+.level-trace { background: var(--color-level-trace); color: #fff; }
+.level-unknown { background: var(--color-level-unknown); color: #fff; }
+
+/* Field chips */
+.field-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.field-key {
+  color: var(--color-field-key);
+  font-weight: 500;
+}
+
+.field-value {
+  color: var(--color-field-value);
+}
+
+.field-value.string { color: var(--color-field-string); }
+.field-value.number { color: var(--color-field-number); }
+.field-value.boolean { color: var(--color-field-bool); }
+.field-value.null { color: var(--color-field-null); }
+
+/* Search highlight */
+.search-highlight {
+  background-color: var(--color-search-match-bg);
+  color: var(--color-search-match);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Timestamp */
+.timestamp {
+  color: var(--color-fg-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.timestamp:hover {
+  color: var(--color-fg);
+  cursor: copy;
+}
+
+/* Animation for live tail indicator */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-indicator {
+  animation: pulse 1.5s ease-in-out infinite;
+}
