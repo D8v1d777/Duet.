@@ -9,7 +9,10 @@
 //! - Tantivy for full-text search
 
 #![allow(clippy::too_many_arguments)]
-#![recursion_limit = "2048"]
+// Tauri command serialization generates deeply nested serde types in release
+// builds; keep this explicit so optimized builds do not hit Rust's default
+// macro/type recursion limit.
+#![recursion_limit = "4096"]
 
 pub mod commands;
 pub mod models;

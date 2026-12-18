@@ -1,11 +1,10 @@
 //! Memory-mapped file reader with chunked streaming.
 
+use memmap2::{Mmap, MmapOptions};
 use std::fs::File;
-use std::io::{self, Read, Seek, SeekFrom};
-use std::os::windows::fs::FileExt;
+use std::io;
 use std::path::Path;
 use std::sync::Arc;
-use memmap2::{Mmap, MmapOptions};
 
 /// Configuration for the mmap reader.
 #[derive(Debug, Clone)]
@@ -46,16 +45,15 @@ impl MmapReader {
         // This is handled by the File::open on Windows with appropriate sharing mode.
 
         let file_size = file.metadata()?.len();
-        let mut mmap = unsafe { MmapOptions::new().map(&file)? };
+        let mmap = unsafe { MmapOptions::new().map(&file)? };
 
         // Advise kernel about access pattern
         if config.sequential {
             #[cfg(unix)]
             {
-                use std::os::unix::io::AsRawFd;
                 unsafe {
                     libc::madvise(
-                        mmap.as_mut_ptr() as *mut libc::c_void,
+                        mmap.as_ptr() as *mut libc::c_void,
                         mmap.len(),
                         libc::MADV_SEQUENTIAL,
                     );
@@ -95,7 +93,8 @@ impl MmapReader {
 
     /// Read a chunk at the given offset.
     pub fn read_chunk(&self, offset: u64) -> Option<&[u8]> {
-        let len = self.config.chunk_size.min((self.file_size - offset) as usize);
+        let remaining = self.file_size.checked_sub(offset)? as usize;
+        let len = self.config.chunk_size.min(remaining);
         self.slice(offset, len)
     }
 

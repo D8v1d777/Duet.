@@ -12,7 +12,10 @@ edition = "2021"
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
 name = "log_viewer_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+# This repository targets desktop distributions; the desktop executable only
+# needs the Rust library target. Omitting mobile/static library targets avoids
+# duplicate, very large release link steps.
+crate-type = ["rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -29,6 +32,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 # File I/O
+libc = "0.2"
 memmap2 = "0.9"
 notify = { version = "6", features = ["crossbeam-channel"] }
 
@@ -58,14 +62,29 @@ tokio = { version = "1", features = ["full"] }
 
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.dev]
+# Keep local iteration fast and reuse compiled dependencies between builds.
+debug = 1
+incremental = true
+opt-level = 0
+
+[profile.dev.package."*"]
+# Lightly optimize dependencies without imposing release-build compile times.
+opt-level = 1
+
 [profile.release]
-codegen-units = 1
-lto = true
-opt-level = 3
+# Keep the desktop release link predictable. Full/thin LTO is prohibitively
+# slow for this dependency graph and is not required for a usable optimized
+# desktop binary.
+codegen-units = 16
+lto = false
+# Level 1 keeps the desktop binary optimized while avoiding the very long
+# whole-graph level-3 code generation pass on constrained build machines.
+opt-level = 1
 panic = "abort"
 strip = true
 
 # Reduce binary size
 [profile.release.package."*"]
-opt-level = 3
+opt-level = 1
 strip = true
